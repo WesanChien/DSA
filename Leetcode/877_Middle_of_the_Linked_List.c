@@ -23,6 +23,19 @@ struct ListNode *middleNode(struct ListNode *head)
     return curr;
 }
 
+struct ListNode *middleNode(struct ListNode *head) // fast 一次走兩格，slow 一次一格
+{
+    struct ListNode *slow = head;
+    struct ListNode *fast = head;
+
+    while (fast && fast->next) {
+        slow = slow->next;
+        fast = fast->next->next;
+    }
+
+    return slow;
+}
+
 int main(){
     return 0;
 }
