@@ -41,6 +41,26 @@ public:
     }
 };
 
+bool isPalindrome(char* s) { // for c
+    if(!s) return true;
+
+    char *left = s, *right = s;
+    while(*right != '\0') right++;
+    right--;
+
+    while(left < right){
+        if(!isalnum(*left)) left++;
+        else if(!isalnum(*right)) right--;
+        else{
+            if(tolower(*left) == tolower(*right)){
+                left++;
+                right--;
+            }
+            else return false;
+        } 
+    }
+    return true;
+}
 
 int main(){
     Solution2 sol;
