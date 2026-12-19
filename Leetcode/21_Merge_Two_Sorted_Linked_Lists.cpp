@@ -37,6 +37,29 @@ public:
     }
 };
 
+struct ListNode* mergeTwoLists(struct ListNode* list1, struct ListNode* list2) {
+    struct ListNode dummy;
+    struct ListNode * res = &dummy;
+
+    if(!list1) return list2;
+    if(!list2) return list1; 
+
+    while(list1 && list2 != NULL){
+        if(list1 -> val <= list2 -> val) {
+            res -> next = list1;
+            res = res -> next;
+            list1 = list1 -> next;
+        }
+        else{
+            res -> next = list2;
+            res = res -> next;
+            list2 = list2 -> next;
+        }
+    }
+    res -> next = (list1 == NULL) ? list2 : list1;
+    return dummy.next;
+}
+
 int main(){
     Solution sol;
     return 0;
