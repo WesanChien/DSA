@@ -25,14 +25,14 @@ public:
     }
 };
 
-class Solution2 { // 2 pointers，slow一次一格，fast一次兩格，在cycle內必定會相遇，因為假設兩者原本距離 n，每次移動，會減少1格的距離，n次移動後必定相遇
+class Solution2 { // 2 pointers，slow 一次一格，fast 一次兩格，在cycle內必定會相遇，因為假設兩者原本距離 n，每次移動，會減少1格的距離，n次移動後必定相遇
 public:
     bool hasCycle(ListNode* head) {
         ListNode *slow = head, *fast = head;
 
         while(fast && fast->next){ // 沒有cycle的話，fast會先走到nullptr，因為一次兩格，所以也要確認fast->next
-            slow = slow->next;
-            fast = fast->next->next;
+            slow = slow -> next;
+            fast = fast -> next -> next;
             if(slow == fast) return true;
         }
         return false;
