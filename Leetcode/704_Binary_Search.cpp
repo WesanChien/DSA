@@ -27,15 +27,11 @@ public:
             int mid = (l + r) / 2;
             if(target > nums[mid]){
                 l = mid + 1;
-                mid = (l + r) / 2;
             }
             else if(target < nums[mid]){
                 r = mid - 1;
-                mid = (l + r) / 2;
             }
-            else{
-                return mid;
-            }
+            else return mid;
         }
         return -1;
     }
